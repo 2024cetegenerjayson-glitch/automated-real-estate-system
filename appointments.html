@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+    <h1>Appointment Scheduler</h1>
+    <a href="dashboard.html" class="logout-btn">Back</a>
+</header>
+
+<main class="dashboard">
+
+    <div class="lead-section">
+        <h2>Schedule New Appointment</h2>
+
+        <form class="lead-form">
+            <input type="text" placeholder="Client Name" required>
+
+            <input type="text" placeholder="Property Name" required>
+
+            <input type="date" required>
+
+            <input type="time" required>
+
+            <select required>
+                <option value="">Meeting Type</option>
+                <option>Property Viewing</option>
+                <option>Office Meeting</option>
+                <option>Online Consultation</option>
+            </select>
+
+            <button type="submit">Schedule Appointment</button>
+        </form>
+    </div>
+
+    <div class="lead-section" style="margin-top: 30px;">
+        <h2>Upcoming Appointments</h2>
+
+        <table class="lead-table">
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Property</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Maria Santos</td>
+                    <td>Townhouse</td>
+                    <td>Aug 15, 2026</td>
+                    <td>2:00 PM</td>
+                </tr>
+
+                <tr>
+                    <td>Pedro Reyes</td>
+                    <td>House and Lot</td>
+                    <td>Aug 16, 2026</td>
+                    <td>10:00 AM</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+</body>
+</html>

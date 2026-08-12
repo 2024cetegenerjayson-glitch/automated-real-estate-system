@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Automated Real Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h1>Automated Real Estate Dashboard</h1>
+        <a href="index.html" class="logout-btn">Logout</a>
+    </header>
+
+    <main class="dashboard">
+
+        <!-- Dashboard Action Buttons -->
+        <div style="margin-bottom: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="leads.html" class="details-btn">Add New Lead</a>
+
+            <a href="appointments.html" class="details-btn">Appointments</a>
+
+            <a href="followups.html" class="details-btn">Follow-ups</a>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="dashboard-cards">
+
+            <div class="dash-card">
+                <h3>Total Leads</h3>
+                <p>128</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Follow-ups Today</h3>
+                <p>14</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Appointments</h3>
+                <p>6</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Closed Sales</h3>
+                <p>22</p>
+            </div>
+
+        </div>
+
+        <!-- Recent Leads Table -->
+        <section class="lead-section">
+
+            <h2>Recent Leads</h2>
+
+            <table class="lead-table">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Property</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Juan Dela Cruz</td>
+                        <td>2BR Condo</td>
+                        <td>Qualified</td>
+                    </tr>
+
+                    <tr>
+                        <td>Maria Santos</td>
+                        <td>Townhouse</td>
+                        <td>Follow-up</td>
+                    </tr>
+
+                    <tr>
+                        <td>Pedro Reyes</td>
+                        <td>House and Lot</td>
+                        <td>Appointment Set</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+    <h1>Lead Management</h1>
+    <a href="dashboard.html" class="logout-btn">Back</a>
+</header>
+
+<main class="dashboard">
+
+    <div class="lead-section">
+        <h2>Add New Lead</h2>
+
+        <form class="lead-form">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="text" placeholder="Phone Number" required>
+
+            <select required>
+                <option value="">Select Property</option>
+                <option>Condominium</option>
+                <option>Townhouse</option>
+                <option>House and Lot</option>
+            </select>
+
+            <button type="submit">Save Lead</button>
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>
