@@ -1,75 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appointment Scheduler</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Appointment Scheduler | Automated Real Estate
+    </title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
+
+
 <body>
 
-<header class="dashboard-header">
-    <h1>Appointment Scheduler</h1>
-    <a href="dashboard.html" class="logout-btn">Back</a>
-</header>
 
-<main class="dashboard">
+    <header class="dashboard-header">
 
-    <div class="lead-section">
-        <h2>Schedule New Appointment</h2>
+        <div>
 
-        <form class="lead-form">
-            <input type="text" placeholder="Client Name" required>
+            <h1>
+                Appointment Scheduler
+            </h1>
 
-            <input type="text" placeholder="Property Name" required>
+            <p>
+                Automated Real Estate System
+            </p>
 
-            <input type="date" required>
+        </div>
 
-            <input type="time" required>
 
-            <select required>
-                <option value="">Meeting Type</option>
-                <option>Property Viewing</option>
-                <option>Office Meeting</option>
-                <option>Online Consultation</option>
-            </select>
+        <a
+            href="dashboard.html"
+            class="logout-btn"
+        >
+            Back
+        </a>
 
-            <button type="submit">Schedule Appointment</button>
-        </form>
-    </div>
+    </header>
 
-    <div class="lead-section" style="margin-top: 30px;">
-        <h2>Upcoming Appointments</h2>
 
-        <table class="lead-table">
-            <thead>
-                <tr>
-                    <th>Client</th>
-                    <th>Property</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                </tr>
-            </thead>
 
-            <tbody>
-                <tr>
-                    <td>Maria Santos</td>
-                    <td>Townhouse</td>
-                    <td>Aug 15, 2026</td>
-                    <td>2:00 PM</td>
-                </tr>
+    <main class="dashboard">
 
-                <tr>
-                    <td>Pedro Reyes</td>
-                    <td>House and Lot</td>
-                    <td>Aug 16, 2026</td>
-                    <td>10:00 AM</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
 
-</main>
+        <!-- NEW APPOINTMENT -->
+
+        <div class="lead-section">
+
+            <h2>
+                Schedule New Appointment
+            </h2>
+
+
+            <form class="lead-form">
+
+
+                <input
+                    type="text"
+                    placeholder="Client Name"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    placeholder="Property Name"
+                    required
+                >
+
+
+                <input
+                    type="date"
+                    required
+                >
+
+
+                <input
+                    type="time"
+                    required
+                >
+
+
+                <select required>
+
+                    <option value="">
+                        Meeting Type
+                    </option>
+
+                    <option>
+                        Property Viewing
+                    </option>
+
+                    <option>
+                        Office Meeting
+                    </option>
+
+                    <option>
+                        Online Consultation
+                    </option>
+
+                </select>
+
+
+                <button type="submit">
+                    Schedule Appointment
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+
+        <!-- UPCOMING APPOINTMENTS -->
+
+        <div class="lead-section appointment-list">
+
+            <h2>
+                Upcoming Appointments
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table class="lead-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Client
+                            </th>
+
+                            <th>
+                                Property
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Time
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                Maria Santos
+                            </td>
+
+                            <td>
+                                Townhouse
+                            </td>
+
+                            <td>
+                                Aug 28, 2026
+                            </td>
+
+                            <td>
+                                2:00 PM
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Pedro Reyes
+                            </td>
+
+                            <td>
+                                House and Lot
+                            </td>
+
+                            <td>
+                                Aug 29, 2026
+                            </td>
+
+                            <td>
+                                10:00 AM
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Ana Garcia
+                            </td>
+
+                            <td>
+                                Condominium
+                            </td>
+
+                            <td>
+                                Aug 30, 2026
+                            </td>
+
+                            <td>
+                                1:30 PM
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Mark Lopez
+                            </td>
+
+                            <td>
+                                Townhouse
+                            </td>
+
+                            <td>
+                                Aug 31, 2026
+                            </td>
+
+                            <td>
+                                3:00 PM
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Carlo Reyes
+                            </td>
+
+                            <td>
+                                House and Lot
+                            </td>
+
+                            <td>
+                                Sep 1, 2026
+                            </td>
+
+                            <td>
+                                9:00 AM
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </main>
 
 </body>
+
 </html>

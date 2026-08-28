@@ -1,81 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Follow-up Reminders</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Follow-up Reminders | Automated Real Estate
+    </title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
+
+
 <body>
 
-<header class="dashboard-header">
-    <h1>Follow-up Reminders</h1>
-    <a href="dashboard.html" class="logout-btn">Back</a>
-</header>
 
-<main class="dashboard">
+    <header class="dashboard-header">
 
-    <div class="lead-section">
-        <h2>Create Follow-up Reminder</h2>
+        <div>
 
-        <form class="lead-form">
-            <input type="text" placeholder="Client Name" required>
+            <h1>
+                Follow-up Reminders
+            </h1>
 
-            <input type="text" placeholder="Property Interested In" required>
+            <p>
+                Automated Real Estate System
+            </p>
 
-            <input type="date" required>
+        </div>
 
-            <select required>
-                <option value="">Select Status</option>
-                <option>Pending</option>
-                <option>Contacted</option>
-                <option>Qualified</option>
-                <option>Closed Deal</option>
-            </select>
 
-            <button type="submit">Save Reminder</button>
-        </form>
-    </div>
+        <a
+            href="dashboard.html"
+            class="logout-btn"
+        >
+            Back
+        </a>
 
-    <div class="lead-section" style="margin-top: 30px;">
-        <h2>Follow-up List</h2>
+    </header>
 
-        <table class="lead-table">
-            <thead>
-                <tr>
-                    <th>Client</th>
-                    <th>Property</th>
-                    <th>Follow-up Date</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
 
-            <tbody>
-                <tr>
-                    <td>Juan Dela Cruz</td>
-                    <td>2BR Condo</td>
-                    <td>Aug 18, 2026</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
 
-                <tr>
-                    <td>Maria Santos</td>
-                    <td>Townhouse</td>
-                    <td>Aug 19, 2026</td>
-                    <td><span class="status contacted">Contacted</span></td>
-                </tr>
+    <main class="dashboard">
 
-                <tr>
-                    <td>Pedro Reyes</td>
-                    <td>House and Lot</td>
-                    <td>Aug 20, 2026</td>
-                    <td><span class="status qualified">Qualified</span></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
 
-</main>
+        <!-- CREATE FOLLOW-UP -->
+
+        <div class="lead-section">
+
+            <h2>
+                Create Follow-up Reminder
+            </h2>
+
+
+            <form class="lead-form">
+
+
+                <input
+                    type="text"
+                    placeholder="Client Name"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    placeholder="Property Interested In"
+                    required
+                >
+
+
+                <input
+                    type="date"
+                    required
+                >
+
+
+                <select required>
+
+                    <option value="">
+                        Select Status
+                    </option>
+
+                    <option>
+                        Pending
+                    </option>
+
+                    <option>
+                        Contacted
+                    </option>
+
+                    <option>
+                        Qualified
+                    </option>
+
+                    <option>
+                        Closed Deal
+                    </option>
+
+                </select>
+
+
+                <button type="submit">
+                    Save Reminder
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+
+        <!-- FOLLOW-UP LIST -->
+
+        <div class="lead-section followup-list">
+
+            <h2>
+                Follow-up List
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table class="lead-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Client
+                            </th>
+
+                            <th>
+                                Property
+                            </th>
+
+                            <th>
+                                Follow-up Date
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                Juan Dela Cruz
+                            </td>
+
+                            <td>
+                                2BR Condo
+                            </td>
+
+                            <td>
+                                Aug 18, 2026
+                            </td>
+
+                            <td>
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Maria Santos
+                            </td>
+
+                            <td>
+                                Townhouse
+                            </td>
+
+                            <td>
+                                Aug 19, 2026
+                            </td>
+
+                            <td>
+                                <span class="status contacted">
+                                    Contacted
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Pedro Reyes
+                            </td>
+
+                            <td>
+                                House and Lot
+                            </td>
+
+                            <td>
+                                Aug 20, 2026
+                            </td>
+
+                            <td>
+                                <span class="status qualified">
+                                    Qualified
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Ana Garcia
+                            </td>
+
+                            <td>
+                                Condominium
+                            </td>
+
+                            <td>
+                                Aug 21, 2026
+                            </td>
+
+                            <td>
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Mark Lopez
+                            </td>
+
+                            <td>
+                                Townhouse
+                            </td>
+
+                            <td>
+                                Aug 22, 2026
+                            </td>
+
+                            <td>
+                                <span class="status closed">
+                                    Closed
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </main>
 
 </body>
+
 </html>

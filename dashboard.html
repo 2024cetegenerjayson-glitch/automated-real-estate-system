@@ -10,6 +10,7 @@
 
 <body>
 
+    <!-- Header -->
     <header class="dashboard-header">
         <h1>Automated Real Estate Dashboard</h1>
         <a href="index.html" class="logout-btn">Logout</a>
@@ -17,16 +18,15 @@
 
     <main class="dashboard">
 
-        <!-- Dashboard Action Buttons -->
-        <div style="margin-bottom: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+        <!-- Dashboard Buttons -->
+        <div class="dashboard-actions">
             <a href="leads.html" class="details-btn">Add New Lead</a>
-
             <a href="appointments.html" class="details-btn">Appointments</a>
-
             <a href="followups.html" class="details-btn">Follow-ups</a>
         </div>
 
-        <!-- Statistics Cards -->
+
+        <!-- Statistics -->
         <div class="dashboard-cards">
 
             <div class="dash-card">
@@ -51,44 +51,231 @@
 
         </div>
 
-        <!-- Recent Leads Table -->
+
+        <!-- TABLE 1: LEADS -->
         <section class="lead-section">
 
             <h2>Recent Leads</h2>
 
-            <table class="lead-table">
+            <div class="table-container">
 
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Property</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+                <table class="lead-table">
 
-                <tbody>
+                    <thead>
+                        <tr>
+                            <th>Lead ID</th>
+                            <th>Client Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Property Type</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
 
-                    <tr>
-                        <td>Juan Dela Cruz</td>
-                        <td>2BR Condo</td>
-                        <td>Qualified</td>
-                    </tr>
+                    <tbody>
 
-                    <tr>
-                        <td>Maria Santos</td>
-                        <td>Townhouse</td>
-                        <td>Follow-up</td>
-                    </tr>
+                        <tr>
+                            <td>L001</td>
+                            <td>Juan Dela Cruz</td>
+                            <td>juan@gmail.com</td>
+                            <td>09171234567</td>
+                            <td>Condominium</td>
+                            <td><span class="status qualified">Qualified</span></td>
+                        </tr>
 
-                    <tr>
-                        <td>Pedro Reyes</td>
-                        <td>House and Lot</td>
-                        <td>Appointment Set</td>
-                    </tr>
+                        <tr>
+                            <td>L002</td>
+                            <td>Maria Santos</td>
+                            <td>maria@gmail.com</td>
+                            <td>09281234567</td>
+                            <td>Townhouse</td>
+                            <td><span class="status contacted">Follow-up</span></td>
+                        </tr>
 
-                </tbody>
+                        <tr>
+                            <td>L003</td>
+                            <td>Pedro Reyes</td>
+                            <td>pedro@gmail.com</td>
+                            <td>09391234567</td>
+                            <td>House and Lot</td>
+                            <td><span class="status qualified">Qualified</span></td>
+                        </tr>
 
-            </table>
+                        <tr>
+                            <td>L004</td>
+                            <td>Angela Cruz</td>
+                            <td>angela@gmail.com</td>
+                            <td>09451234567</td>
+                            <td>Condominium</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>L005</td>
+                            <td>Mark Garcia</td>
+                            <td>mark@gmail.com</td>
+                            <td>09561234567</td>
+                            <td>Townhouse</td>
+                            <td><span class="status qualified">Qualified</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- TABLE 2: FOLLOW-UPS -->
+        <section class="lead-section table-spacing">
+
+            <h2>Follow-up Records</h2>
+
+            <div class="table-container">
+
+                <table class="lead-table">
+
+                    <thead>
+                        <tr>
+                            <th>Follow-up ID</th>
+                            <th>Client Name</th>
+                            <th>Property</th>
+                            <th>Follow-up Date</th>
+                            <th>Agent</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>F001</td>
+                            <td>Juan Dela Cruz</td>
+                            <td>2BR Condo</td>
+                            <td>Aug 28, 2026</td>
+                            <td>Agent 1</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>F002</td>
+                            <td>Maria Santos</td>
+                            <td>Townhouse</td>
+                            <td>Aug 29, 2026</td>
+                            <td>Agent 2</td>
+                            <td><span class="status contacted">Contacted</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>F003</td>
+                            <td>Pedro Reyes</td>
+                            <td>House and Lot</td>
+                            <td>Aug 30, 2026</td>
+                            <td>Agent 1</td>
+                            <td><span class="status qualified">Qualified</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>F004</td>
+                            <td>Angela Cruz</td>
+                            <td>Condominium</td>
+                            <td>Aug 31, 2026</td>
+                            <td>Agent 3</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>F005</td>
+                            <td>Mark Garcia</td>
+                            <td>Townhouse</td>
+                            <td>Sep 1, 2026</td>
+                            <td>Agent 2</td>
+                            <td><span class="status qualified">Qualified</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- TABLE 3: APPOINTMENTS -->
+        <section class="lead-section table-spacing">
+
+            <h2>Appointment Records</h2>
+
+            <div class="table-container">
+
+                <table class="lead-table">
+
+                    <thead>
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Client Name</th>
+                            <th>Property</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Meeting Type</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>A001</td>
+                            <td>Maria Santos</td>
+                            <td>Townhouse</td>
+                            <td>Aug 28, 2026</td>
+                            <td>10:00 AM</td>
+                            <td>Property Viewing</td>
+                        </tr>
+
+                        <tr>
+                            <td>A002</td>
+                            <td>Pedro Reyes</td>
+                            <td>House and Lot</td>
+                            <td>Aug 29, 2026</td>
+                            <td>2:00 PM</td>
+                            <td>Office Meeting</td>
+                        </tr>
+
+                        <tr>
+                            <td>A003</td>
+                            <td>Juan Dela Cruz</td>
+                            <td>Condominium</td>
+                            <td>Aug 30, 2026</td>
+                            <td>9:00 AM</td>
+                            <td>Online Consultation</td>
+                        </tr>
+
+                        <tr>
+                            <td>A004</td>
+                            <td>Angela Cruz</td>
+                            <td>Condominium</td>
+                            <td>Aug 31, 2026</td>
+                            <td>3:00 PM</td>
+                            <td>Property Viewing</td>
+                        </tr>
+
+                        <tr>
+                            <td>A005</td>
+                            <td>Mark Garcia</td>
+                            <td>Townhouse</td>
+                            <td>Sep 1, 2026</td>
+                            <td>11:00 AM</td>
+                            <td>Office Meeting</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </section>
 
