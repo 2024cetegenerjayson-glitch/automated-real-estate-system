@@ -7,11 +7,15 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sign Up | Automated Real Estate</title>
+    <title>Sign In | Automated Real Estate</title>
 
     <link rel="stylesheet" href="style.css">
 
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -19,7 +23,9 @@
             background: #f4f8fc;
         }
 
-        /* HEADER */
+        /* =========================
+           HEADER
+        ========================= */
 
         .auth-header {
             background: #062d63;
@@ -54,7 +60,10 @@
             background: #e8f1ff;
         }
 
-        /* CONTAINER */
+
+        /* =========================
+           CONTAINER
+        ========================= */
 
         .auth-container {
             min-height: calc(100vh - 80px);
@@ -68,12 +77,16 @@
             padding: 30px;
         }
 
-        /* CARD */
+
+        /* =========================
+           CARD
+        ========================= */
 
         .auth-card {
             background: white;
 
             width: 100%;
+
             max-width: 450px;
 
             padding: 40px;
@@ -82,9 +95,12 @@
 
             box-shadow:
                 0 5px 25px rgba(0, 0, 0, 0.10);
-
-            box-sizing: border-box;
         }
+
+
+        /* =========================
+           TITLE
+        ========================= */
 
         .auth-card h2 {
             text-align: center;
@@ -94,6 +110,8 @@
             margin-top: 0;
 
             margin-bottom: 10px;
+
+            font-size: 30px;
         }
 
         .auth-description {
@@ -102,86 +120,21 @@
             color: #777;
 
             margin-bottom: 30px;
+
+            line-height: 1.5;
         }
 
-        /* FORM */
 
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-
-            margin-bottom: 7px;
-
-            font-weight: bold;
-
-            color: #062d63;
-        }
-
-        .form-group input {
-            width: 100%;
-
-            padding: 13px;
-
-            border: 1px solid #ccd6e0;
-
-            border-radius: 8px;
-
-            font-size: 15px;
-
-            box-sizing: border-box;
-
-            outline: none;
-        }
-
-        .form-group input:focus {
-            border-color: #1268d8;
-        }
-
-        /* BUTTON */
-
-        .signup-submit {
-            width: 100%;
-
-            padding: 14px;
-
-            border: none;
-
-            border-radius: 8px;
-
-            background: #1268d8;
-
-            color: white;
-
-            font-size: 16px;
-
-            font-weight: bold;
-
-            cursor: pointer;
-
-            margin-top: 5px;
-        }
-
-        .signup-submit:hover {
-            background: #0a52ae;
-        }
-
-        .signup-submit:disabled {
-            background: #8aaed8;
-
-            cursor: not-allowed;
-        }
-
-        /* MESSAGE */
+        /* =========================
+           MESSAGE
+        ========================= */
 
         .message {
             display: none;
 
-            margin-bottom: 20px;
-
             padding: 12px;
+
+            margin-bottom: 20px;
 
             border-radius: 8px;
 
@@ -206,17 +159,99 @@
             color: #218838;
         }
 
-        /* LOGIN */
 
-        .signin-link {
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+
+            color: #062d63;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccd6e0;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #1268d8;
+
+            box-shadow:
+                0 0 0 2px rgba(18, 104, 216, 0.10);
+        }
+
+
+        /* =========================
+           SIGN IN BUTTON
+        ========================= */
+
+        .signin-submit {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #1268d8;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+        }
+
+        .signin-submit:hover {
+            background: #0a52ae;
+        }
+
+        .signin-submit:disabled {
+            background: #8aaed8;
+
+            cursor: not-allowed;
+        }
+
+
+        /* =========================
+           SIGN UP LINK
+        ========================= */
+
+        .signup-link {
             text-align: center;
 
             margin-top: 25px;
 
             color: #777;
+
+            line-height: 1.8;
         }
 
-        .signin-link a {
+        .signup-link a {
             color: #1268d8;
 
             font-weight: bold;
@@ -224,11 +259,14 @@
             text-decoration: none;
         }
 
-        .signin-link a:hover {
+        .signup-link a:hover {
             text-decoration: underline;
         }
 
-        /* MOBILE */
+
+        /* =========================
+           MOBILE
+        ========================= */
 
         @media (max-width: 600px) {
 
@@ -248,6 +286,10 @@
                 padding: 25px;
             }
 
+            .auth-card h2 {
+                font-size: 25px;
+            }
+
         }
 
     </style>
@@ -258,7 +300,9 @@
 <body>
 
 
-    <!-- HEADER -->
+    <!-- =========================
+         HEADER
+    ========================= -->
 
     <header class="auth-header">
 
@@ -276,19 +320,25 @@
     </header>
 
 
-    <!-- SIGN UP -->
+
+    <!-- =========================
+         SIGN IN SECTION
+    ========================= -->
 
     <main class="auth-container">
 
         <div class="auth-card">
 
+
             <h2>
-                Create Account
+                Sign In
             </h2>
 
+
             <p class="auth-description">
-                Create your Automated Real Estate account
+                Login to your Automated Real Estate account
             </p>
+
 
 
             <!-- MESSAGE -->
@@ -299,28 +349,12 @@
             ></div>
 
 
-            <!-- FORM -->
 
-            <form id="signupForm">
+            <!-- =========================
+                 SIGN IN FORM
+            ========================= -->
 
-
-                <!-- FULL NAME -->
-
-                <div class="form-group">
-
-                    <label for="fullname">
-                        Full Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="fullname"
-                        name="fullname"
-                        placeholder="Enter your full name"
-                        required
-                    >
-
-                </div>
+            <form id="signinForm">
 
 
                 <!-- EMAIL -->
@@ -342,24 +376,6 @@
                 </div>
 
 
-                <!-- PHONE -->
-
-                <div class="form-group">
-
-                    <label for="phone">
-                        Phone Number
-                    </label>
-
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Enter your phone number"
-                        required
-                    >
-
-                </div>
-
 
                 <!-- PASSWORD -->
 
@@ -374,58 +390,41 @@
                         id="password"
                         name="password"
                         placeholder="Enter your password"
-                        minlength="6"
                         required
                     >
 
                 </div>
 
 
-                <!-- CONFIRM PASSWORD -->
 
-                <div class="form-group">
-
-                    <label for="confirmPassword">
-                        Confirm Password
-                    </label>
-
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        placeholder="Confirm your password"
-                        minlength="6"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- BUTTON -->
+                <!-- SIGN IN BUTTON -->
 
                 <button
                     type="submit"
-                    id="signupButton"
-                    class="signup-submit"
+                    id="signinButton"
+                    class="signin-submit"
                 >
-                    CREATE ACCOUNT
+                    SIGN IN
                 </button>
 
 
             </form>
 
 
-            <!-- LOGIN LINK -->
 
-            <div class="signin-link">
+            <!-- =========================
+                 SIGN UP LINK
+            ========================= -->
 
-                Already have an account?
+            <div class="signup-link">
 
-                <a href="signin.html">
-                    SIGN IN
+                Don't have an account?
+
+                <a href="signup.html">
+                    SIGN UP
                 </a>
 
-                <br><br>
+                <br>
 
                 <a href="index.html">
                     ← Back to Home
@@ -433,117 +432,84 @@
 
             </div>
 
+
         </div>
 
     </main>
 
 
-    <!-- JAVASCRIPT -->
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
 
     <script>
 
-        const signupForm =
-            document.getElementById('signupForm');
+        const signinForm =
+            document.getElementById('signinForm');
 
         const message =
             document.getElementById('message');
 
-        const signupButton =
-            document.getElementById('signupButton');
+        const signinButton =
+            document.getElementById('signinButton');
 
 
-        signupForm.addEventListener(
+        signinForm.addEventListener(
             'submit',
             async function(event) {
 
                 event.preventDefault();
 
 
-                /* GET FORM VALUES */
-
-                const fullname =
-                    document.getElementById(
-                        'fullname'
-                    ).value.trim();
-
+                /* =========================
+                   GET FORM VALUES
+                ========================= */
 
                 const email =
-                    document.getElementById(
-                        'email'
-                    ).value.trim();
-
-
-                const phone =
-                    document.getElementById(
-                        'phone'
-                    ).value.trim();
+                    document
+                        .getElementById('email')
+                        .value
+                        .trim();
 
 
                 const password =
-                    document.getElementById(
-                        'password'
-                    ).value;
+                    document
+                        .getElementById('password')
+                        .value;
 
 
-                const confirmPassword =
-                    document.getElementById(
-                        'confirmPassword'
-                    ).value;
+                /* =========================
+                   CLEAR MESSAGE
+                ========================= */
+
+                message.className = 'message';
+
+                message.textContent = '';
 
 
-                /* CLEAR MESSAGE */
+                /* =========================
+                   DISABLE BUTTON
+                ========================= */
 
-                message.className =
-                    'message';
+                signinButton.disabled = true;
 
-                message.textContent =
-                    '';
-
-
-                /* CHECK PASSWORD */
-
-                if (password !== confirmPassword) {
-
-                    message.className =
-                        'message error';
-
-                    message.textContent =
-                        'Passwords do not match.';
-
-                    return;
-                }
-
-
-                /* CHECK PASSWORD LENGTH */
-
-                if (password.length < 6) {
-
-                    message.className =
-                        'message error';
-
-                    message.textContent =
-                        'Password must contain at least 6 characters.';
-
-                    return;
-                }
-
-
-                /* DISABLE BUTTON */
-
-                signupButton.disabled = true;
-
-                signupButton.textContent =
-                    'CREATING ACCOUNT...';
+                signinButton.textContent =
+                    'SIGNING IN...';
 
 
                 try {
 
-                    /* SEND DATA TO NODE */
+
+                    /* =========================
+                       SEND LOGIN REQUEST
+                    ========================= */
 
                     const response =
                         await fetch(
-                            '/api/signup',
+                            '/api/signin',
                             {
+
                                 method: 'POST',
 
                                 headers: {
@@ -553,32 +519,33 @@
 
                                 body: JSON.stringify({
 
-                                    fullname: fullname,
-
                                     email: email,
-
-                                    phone: phone,
 
                                     password: password
 
                                 })
+
                             }
                         );
 
 
-                    /* READ SERVER RESPONSE */
+                    /* =========================
+                       SERVER RESPONSE
+                    ========================= */
 
                     const data =
                         await response.json();
 
 
                     console.log(
-                        'SIGNUP RESPONSE:',
+                        'SIGN IN RESPONSE:',
                         data
                     );
 
 
-                    /* CHECK RESPONSE */
+                    /* =========================
+                       LOGIN FAILED
+                    ========================= */
 
                     if (!response.ok) {
 
@@ -587,51 +554,58 @@
 
                         message.textContent =
                             data.message ||
-                            'Registration failed.';
+                            'Invalid email or password.';
 
-                        signupButton.disabled =
+                        signinButton.disabled =
                             false;
 
-                        signupButton.textContent =
-                            'CREATE ACCOUNT';
+                        signinButton.textContent =
+                            'SIGN IN';
 
                         return;
                     }
 
 
-                    /* SUCCESS */
+                    /* =========================
+                       LOGIN SUCCESS
+                    ========================= */
+
+                    localStorage.setItem(
+                        'user',
+                        JSON.stringify(data.user)
+                    );
+
 
                     message.className =
                         'message success';
 
                     message.textContent =
-                        'Account created successfully! Redirecting to Sign In...';
+                        'Login successful! Redirecting...';
 
 
-                    /* CLEAR FORM */
-
-                    signupForm.reset();
-
-
-                    /* GO TO SIGN IN */
+                    /* =========================
+                       GO TO DASHBOARD
+                    ========================= */
 
                     setTimeout(
                         function() {
 
                             window.location.href =
-                                'signin.html';
+                                'dashboard.html';
 
                         },
-                        1200
+                        800
                     );
+
 
                 }
 
 
                 catch (error) {
 
+
                     console.error(
-                        'SIGNUP ERROR:',
+                        'SIGN IN ERROR:',
                         error
                     );
 
@@ -643,11 +617,11 @@
                         'Cannot connect to the server. Make sure Node.js is running.';
 
 
-                    signupButton.disabled =
+                    signinButton.disabled =
                         false;
 
-                    signupButton.textContent =
-                        'CREATE ACCOUNT';
+                    signinButton.textContent =
+                        'SIGN IN';
 
                 }
 
