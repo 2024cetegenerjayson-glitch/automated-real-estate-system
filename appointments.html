@@ -5,278 +5,955 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <title>
-        Appointment Scheduler | Automated Real Estate
-    </title>
+    <title>Appointments | Automated Real Estate</title>
 
     <link rel="stylesheet" href="style.css">
 
-</head>
+    <style>
 
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fc;
+            color: #222;
+        }
+
+        .page-header {
+            background: #062d63;
+            color: white;
+            padding: 20px 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .page-header p {
+            margin: 5px 0 0;
+            color: #dcecff;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #062d63;
+
+            text-decoration: none;
+
+            padding: 10px 20px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+
+            margin: 35px auto;
+        }
+
+        .form-card,
+        .table-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+        .form-card h2,
+        .table-card h2 {
+            color: #062d63;
+
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+
+            margin-bottom: 7px;
+
+            color: #062d63;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+
+            padding: 12px;
+
+            border: 1px solid #ccd6e0;
+
+            border-radius: 7px;
+
+            font-size: 14px;
+
+            box-sizing: border-box;
+
+            width: 100%;
+        }
+
+        .form-group textarea {
+
+            min-height: 100px;
+
+            resize: vertical;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .save-btn {
+
+            background: #1268d8;
+
+            color: white;
+
+            border: none;
+
+            padding: 13px 25px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 15px;
+        }
+
+        .save-btn:hover {
+
+            background: #0a52ae;
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        th {
+
+            background: #062d63;
+
+            color: white;
+
+            padding: 13px;
+
+            text-align: left;
+        }
+
+        td {
+
+            padding: 13px;
+
+            border-bottom:
+                1px solid #ddd;
+        }
+
+        tr:hover {
+
+            background: #f5f9ff;
+        }
+
+        .empty-message {
+
+            text-align: center;
+
+            color: #777;
+
+            padding: 25px;
+        }
+
+        .status {
+
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 15px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+        .status-scheduled {
+
+            background: #e5f0ff;
+
+            color: #1268d8;
+        }
+
+        .status-completed {
+
+            background: #e4f7e8;
+
+            color: #188038;
+        }
+
+        .status-cancelled {
+
+            background: #ffe8e8;
+
+            color: #d93025;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+
+                grid-column: auto;
+            }
+
+            .page-header {
+
+                padding: 15px;
+            }
+
+            .container {
+
+                width: 95%;
+            }
+
+            table {
+
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
 
 <body>
 
+<!-- =====================================================
+     HEADER
+===================================================== -->
 
-    <header class="dashboard-header">
+<header class="page-header">
 
-        <div>
+    <div>
 
-            <h1>
-                Appointment Scheduler
-            </h1>
+        <h1>Appointment Management</h1>
 
-            <p>
-                Automated Real Estate System
-            </p>
+        <p>
+            Automated Real Estate System
+        </p>
 
-        </div>
+    </div>
 
+    <a
+        href="dashboard.html"
+        class="back-btn"
+    >
+        ← Dashboard
+    </a>
 
-        <a
-            href="dashboard.html"
-            class="logout-btn"
-        >
-            Back
-        </a>
-
-    </header>
-
-
-
-    <main class="dashboard">
+</header>
 
 
-        <!-- NEW APPOINTMENT -->
+<!-- =====================================================
+     MAIN CONTAINER
+===================================================== -->
 
-        <div class="lead-section">
-
-            <h2>
-                Schedule New Appointment
-            </h2>
+<div class="container">
 
 
-            <form class="lead-form">
+    <!-- =================================================
+         ADD APPOINTMENT
+    ================================================== -->
+
+    <div class="form-card">
+
+        <h2>
+            Schedule New Appointment
+        </h2>
 
 
-                <input
-                    type="text"
-                    placeholder="Client Name"
-                    required
-                >
+        <form id="appointmentForm">
+
+            <div class="form-grid">
 
 
-                <input
-                    type="text"
-                    placeholder="Property Name"
-                    required
-                >
+                <!-- LEAD -->
+
+                <div class="form-group">
+
+                    <label for="lead_id">
+                        Lead
+                    </label>
+
+                    <select
+                        id="lead_id"
+                        required
+                    >
+
+                        <option value="">
+                            Select Lead
+                        </option>
+
+                    </select>
+
+                </div>
 
 
-                <input
-                    type="date"
-                    required
-                >
+                <!-- MEETING TYPE -->
 
+                <div class="form-group">
 
-                <input
-                    type="time"
-                    required
-                >
-
-
-                <select required>
-
-                    <option value="">
+                    <label for="meeting_type">
                         Meeting Type
-                    </option>
+                    </label>
 
-                    <option>
-                        Property Viewing
-                    </option>
+                    <select
+                        id="meeting_type"
+                        required
+                    >
 
-                    <option>
-                        Office Meeting
-                    </option>
+                        <option value="">
+                            Select Meeting Type
+                        </option>
 
-                    <option>
-                        Online Consultation
-                    </option>
+                        <option value="Property Viewing">
+                            Property Viewing
+                        </option>
 
-                </select>
+                        <option value="Office Meeting">
+                            Office Meeting
+                        </option>
 
+                        <option value="Online Consultation">
+                            Online Consultation
+                        </option>
 
-                <button type="submit">
-                    Schedule Appointment
-                </button>
+                    </select>
 
+                </div>
 
-            </form>
 
-        </div>
+                <!-- DATE AND TIME -->
 
+                <div class="form-group">
 
+                    <label for="appointment_date">
+                        Appointment Date & Time
+                    </label>
 
-        <!-- UPCOMING APPOINTMENTS -->
+                    <input
+                        type="datetime-local"
+                        id="appointment_date"
+                        required
+                    >
 
-        <div class="lead-section appointment-list">
+                </div>
 
-            <h2>
-                Upcoming Appointments
-            </h2>
 
+                <!-- STATUS -->
 
-            <div class="table-wrapper">
+                <div class="form-group">
 
-                <table class="lead-table">
+                    <label for="status">
+                        Status
+                    </label>
 
-                    <thead>
+                    <select
+                        id="status"
+                    >
 
-                        <tr>
+                        <option value="Scheduled">
+                            Scheduled
+                        </option>
 
-                            <th>
-                                Client
-                            </th>
+                        <option value="Completed">
+                            Completed
+                        </option>
 
-                            <th>
-                                Property
-                            </th>
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
 
-                            <th>
-                                Date
-                            </th>
+                    </select>
 
-                            <th>
-                                Time
-                            </th>
+                </div>
 
-                        </tr>
 
-                    </thead>
+                <!-- NOTES -->
 
+                <div class="form-group full-width">
 
-                    <tbody>
+                    <label for="notes">
+                        Notes
+                    </label>
 
+                    <textarea
+                        id="notes"
+                        placeholder="Enter appointment notes..."
+                    ></textarea>
 
-                        <tr>
-
-                            <td>
-                                Maria Santos
-                            </td>
-
-                            <td>
-                                Townhouse
-                            </td>
-
-                            <td>
-                                Aug 28, 2026
-                            </td>
-
-                            <td>
-                                2:00 PM
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Pedro Reyes
-                            </td>
-
-                            <td>
-                                House and Lot
-                            </td>
-
-                            <td>
-                                Aug 29, 2026
-                            </td>
-
-                            <td>
-                                10:00 AM
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Ana Garcia
-                            </td>
-
-                            <td>
-                                Condominium
-                            </td>
-
-                            <td>
-                                Aug 30, 2026
-                            </td>
-
-                            <td>
-                                1:30 PM
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Mark Lopez
-                            </td>
-
-                            <td>
-                                Townhouse
-                            </td>
-
-                            <td>
-                                Aug 31, 2026
-                            </td>
-
-                            <td>
-                                3:00 PM
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Carlo Reyes
-                            </td>
-
-                            <td>
-                                House and Lot
-                            </td>
-
-                            <td>
-                                Sep 1, 2026
-                            </td>
-
-                            <td>
-                                9:00 AM
-                            </td>
-
-                        </tr>
-
-
-                    </tbody>
-
-                </table>
+                </div>
 
             </div>
 
-        </div>
+
+            <button
+                type="submit"
+                class="save-btn"
+            >
+
+                SAVE APPOINTMENT
+
+            </button>
+
+        </form>
+
+    </div>
 
 
-    </main>
+    <!-- =================================================
+         APPOINTMENT RECORDS
+    ================================================== -->
+
+    <div class="table-card">
+
+        <h2>
+            Appointment Records
+        </h2>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Lead
+                    </th>
+
+                    <th>
+                        Property
+                    </th>
+
+                    <th>
+                        Meeting Type
+                    </th>
+
+                    <th>
+                        Date & Time
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Notes
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="appointmentTableBody">
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty-message"
+                    >
+                        Loading appointments...
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+// =====================================================
+// LOAD LEADS
+// =====================================================
+
+async function loadLeads() {
+
+    try {
+
+        const response =
+            await fetch('/api/leads');
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                'Failed to load leads.'
+            );
+
+        }
+
+
+        const leads =
+            await response.json();
+
+
+        console.log(
+            'LEADS:',
+            leads
+        );
+
+
+        const leadSelect =
+            document.getElementById(
+                'lead_id'
+            );
+
+
+        leadSelect.innerHTML =
+            '<option value="">Select Lead</option>';
+
+
+        leads.forEach(lead => {
+
+            const option =
+                document.createElement(
+                    'option'
+                );
+
+
+            option.value =
+                lead.id;
+
+
+            option.textContent =
+                `${lead.full_name} - ${lead.property_type}`;
+
+
+            leadSelect.appendChild(
+                option
+            );
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            'Error loading leads:',
+            error
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// LOAD APPOINTMENTS
+// =====================================================
+
+async function loadAppointments() {
+
+    try {
+
+        const response =
+            await fetch(
+                '/api/appointments'
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                'Failed to load appointments.'
+            );
+
+        }
+
+
+        const appointments =
+            await response.json();
+
+
+        console.log(
+            'APPOINTMENTS:',
+            appointments
+        );
+
+
+        const tableBody =
+            document.getElementById(
+                'appointmentTableBody'
+            );
+
+
+        tableBody.innerHTML = '';
+
+
+        if (
+            appointments.length === 0
+        ) {
+
+            tableBody.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty-message"
+                    >
+
+                        No appointment records yet.
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        appointments.forEach(
+            appointment => {
+
+                const row =
+                    document.createElement(
+                        'tr'
+                    );
+
+
+                const date =
+                    new Date(
+                        appointment.appointment_date
+                    );
+
+
+                const formattedDate =
+                    date.toLocaleString(
+                        'en-US',
+                        {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit'
+                        }
+                    );
+
+
+                let statusClass =
+                    'status-scheduled';
+
+
+                if (
+                    appointment.status ===
+                    'Completed'
+                ) {
+
+                    statusClass =
+                        'status-completed';
+
+                }
+
+
+                if (
+                    appointment.status ===
+                    'Cancelled'
+                ) {
+
+                    statusClass =
+                        'status-cancelled';
+
+                }
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${
+                            appointment.full_name
+                            || 'No Lead'
+                        }
+                    </td>
+
+                    <td>
+                        ${
+                            appointment.property_type
+                            || '-'
+                        }
+                    </td>
+
+                    <td>
+                        ${
+                            appointment.meeting_type
+                            || '-'
+                        }
+                    </td>
+
+                    <td>
+                        ${
+                            formattedDate
+                        }
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="status ${statusClass}"
+                        >
+
+                            ${
+                                appointment.status
+                                || 'Scheduled'
+                            }
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        ${
+                            appointment.notes
+                            || '-'
+                        }
+                    </td>
+
+                `;
+
+
+                tableBody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            'Error loading appointments:',
+            error
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// SAVE APPOINTMENT
+// =====================================================
+
+document
+    .getElementById(
+        'appointmentForm'
+    )
+    .addEventListener(
+        'submit',
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const lead_id =
+                document.getElementById(
+                    'lead_id'
+                ).value;
+
+
+            const meeting_type =
+                document.getElementById(
+                    'meeting_type'
+                ).value;
+
+
+            const appointment_date =
+                document.getElementById(
+                    'appointment_date'
+                ).value;
+
+
+            const status =
+                document.getElementById(
+                    'status'
+                ).value;
+
+
+            const notes =
+                document.getElementById(
+                    'notes'
+                ).value.trim();
+
+
+            if (
+                !lead_id ||
+                !meeting_type ||
+                !appointment_date
+            ) {
+
+                alert(
+                    'Please complete the required fields.'
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        '/api/appointments',
+                        {
+
+                            method: 'POST',
+
+                            headers: {
+                                'Content-Type':
+                                    'application/json'
+                            },
+
+                            body: JSON.stringify({
+
+                                lead_id:
+                                    Number(
+                                        lead_id
+                                    ),
+
+                                meeting_type:
+                                    meeting_type,
+
+                                appointment_date:
+                                    appointment_date,
+
+                                status:
+                                    status,
+
+                                notes:
+                                    notes
+
+                            })
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    alert(
+                        data.message ||
+                        'Failed to save appointment.'
+                    );
+
+                    return;
+
+                }
+
+
+                alert(
+                    'Appointment saved successfully!'
+                );
+
+
+                document
+                    .getElementById(
+                        'appointmentForm'
+                    )
+                    .reset();
+
+
+                await loadAppointments();
+
+
+            } catch (error) {
+
+                console.error(
+                    error
+                );
+
+
+                alert(
+                    'Cannot connect to the server.'
+                );
+
+            }
+
+        }
+    );
+
+
+// =====================================================
+// INITIAL LOAD
+// =====================================================
+
+loadLeads();
+
+loadAppointments();
+
+</script>
 
 </body>
 

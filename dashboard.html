@@ -4,55 +4,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard | Automated Real Estate</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .loading {
+            color: #777;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .error-message {
+            color: red;
+            padding: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status.pending {
+            background: #f39c12;
+            color: white;
+        }
+
+        .status.contacted {
+            background: #3498db;
+            color: white;
+        }
+
+        .status.qualified {
+            background: #27ae60;
+            color: white;
+        }
+
+        .status.closed {
+            background: #8e44ad;
+            color: white;
+        }
+
+        .status.scheduled {
+            background: #2980b9;
+            color: white;
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Header -->
+    <!-- HEADER -->
     <header class="dashboard-header">
+
         <h1>Automated Real Estate Dashboard</h1>
-        <a href="index.html" class="logout-btn">Logout</a>
+
+        <a href="index.html" class="logout-btn" onclick="logout()">
+            Logout
+        </a>
+
     </header>
+
 
     <main class="dashboard">
 
-        <!-- Dashboard Buttons -->
+        <!-- DASHBOARD BUTTONS -->
+
         <div class="dashboard-actions">
-            <a href="leads.html" class="details-btn">Add New Lead</a>
-            <a href="appointments.html" class="details-btn">Appointments</a>
-            <a href="followups.html" class="details-btn">Follow-ups</a>
+
+            <a href="leads.html" class="details-btn">
+                Add New Lead
+            </a>
+
+            <a href="appointments.html" class="details-btn">
+                Appointments
+            </a>
+
+            <a href="followups.html" class="details-btn">
+                Follow-ups
+            </a>
+
         </div>
 
 
-        <!-- Statistics -->
+        <!-- STATISTICS -->
+
         <div class="dashboard-cards">
 
             <div class="dash-card">
+
                 <h3>Total Leads</h3>
-                <p>128</p>
+
+                <p id="totalLeads">
+                    0
+                </p>
+
             </div>
 
+
             <div class="dash-card">
+
                 <h3>Follow-ups Today</h3>
-                <p>14</p>
+
+                <p id="followupsToday">
+                    0
+                </p>
+
             </div>
 
+
             <div class="dash-card">
+
                 <h3>Appointments</h3>
-                <p>6</p>
+
+                <p id="appointmentsToday">
+                    0
+                </p>
+
             </div>
 
+
             <div class="dash-card">
+
                 <h3>Closed Sales</h3>
-                <p>22</p>
+
+                <p id="closedSales">
+                    0
+                </p>
+
             </div>
 
         </div>
 
 
-        <!-- TABLE 1: LEADS -->
+        <!-- ============================= -->
+        <!-- RECENT LEADS -->
+        <!-- ============================= -->
+
         <section class="lead-section">
 
             <h2>Recent Leads</h2>
@@ -62,61 +154,34 @@
                 <table class="lead-table">
 
                     <thead>
+
                         <tr>
+
                             <th>Lead ID</th>
+
                             <th>Client Name</th>
+
                             <th>Email</th>
+
                             <th>Phone</th>
+
                             <th>Property Type</th>
+
                             <th>Status</th>
+
                         </tr>
+
                     </thead>
 
-                    <tbody>
+
+                    <tbody id="leadsTableBody">
 
                         <tr>
-                            <td>L001</td>
-                            <td>Juan Dela Cruz</td>
-                            <td>juan@gmail.com</td>
-                            <td>09171234567</td>
-                            <td>Condominium</td>
-                            <td><span class="status qualified">Qualified</span></td>
-                        </tr>
 
-                        <tr>
-                            <td>L002</td>
-                            <td>Maria Santos</td>
-                            <td>maria@gmail.com</td>
-                            <td>09281234567</td>
-                            <td>Townhouse</td>
-                            <td><span class="status contacted">Follow-up</span></td>
-                        </tr>
+                            <td colspan="6" class="loading">
+                                Loading leads...
+                            </td>
 
-                        <tr>
-                            <td>L003</td>
-                            <td>Pedro Reyes</td>
-                            <td>pedro@gmail.com</td>
-                            <td>09391234567</td>
-                            <td>House and Lot</td>
-                            <td><span class="status qualified">Qualified</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>L004</td>
-                            <td>Angela Cruz</td>
-                            <td>angela@gmail.com</td>
-                            <td>09451234567</td>
-                            <td>Condominium</td>
-                            <td><span class="status pending">Pending</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>L005</td>
-                            <td>Mark Garcia</td>
-                            <td>mark@gmail.com</td>
-                            <td>09561234567</td>
-                            <td>Townhouse</td>
-                            <td><span class="status qualified">Qualified</span></td>
                         </tr>
 
                     </tbody>
@@ -128,7 +193,10 @@
         </section>
 
 
-        <!-- TABLE 2: FOLLOW-UPS -->
+        <!-- ============================= -->
+        <!-- FOLLOW-UP RECORDS -->
+        <!-- ============================= -->
+
         <section class="lead-section table-spacing">
 
             <h2>Follow-up Records</h2>
@@ -138,61 +206,34 @@
                 <table class="lead-table">
 
                     <thead>
+
                         <tr>
+
                             <th>Follow-up ID</th>
+
                             <th>Client Name</th>
+
                             <th>Property</th>
+
                             <th>Follow-up Date</th>
-                            <th>Agent</th>
+
                             <th>Status</th>
+
+                            <th>Notes</th>
+
                         </tr>
+
                     </thead>
 
-                    <tbody>
+
+                    <tbody id="followupsTableBody">
 
                         <tr>
-                            <td>F001</td>
-                            <td>Juan Dela Cruz</td>
-                            <td>2BR Condo</td>
-                            <td>Aug 28, 2026</td>
-                            <td>Agent 1</td>
-                            <td><span class="status pending">Pending</span></td>
-                        </tr>
 
-                        <tr>
-                            <td>F002</td>
-                            <td>Maria Santos</td>
-                            <td>Townhouse</td>
-                            <td>Aug 29, 2026</td>
-                            <td>Agent 2</td>
-                            <td><span class="status contacted">Contacted</span></td>
-                        </tr>
+                            <td colspan="6" class="loading">
+                                Loading follow-ups...
+                            </td>
 
-                        <tr>
-                            <td>F003</td>
-                            <td>Pedro Reyes</td>
-                            <td>House and Lot</td>
-                            <td>Aug 30, 2026</td>
-                            <td>Agent 1</td>
-                            <td><span class="status qualified">Qualified</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>F004</td>
-                            <td>Angela Cruz</td>
-                            <td>Condominium</td>
-                            <td>Aug 31, 2026</td>
-                            <td>Agent 3</td>
-                            <td><span class="status pending">Pending</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>F005</td>
-                            <td>Mark Garcia</td>
-                            <td>Townhouse</td>
-                            <td>Sep 1, 2026</td>
-                            <td>Agent 2</td>
-                            <td><span class="status qualified">Qualified</span></td>
                         </tr>
 
                     </tbody>
@@ -204,7 +245,10 @@
         </section>
 
 
-        <!-- TABLE 3: APPOINTMENTS -->
+        <!-- ============================= -->
+        <!-- APPOINTMENT RECORDS -->
+        <!-- ============================= -->
+
         <section class="lead-section table-spacing">
 
             <h2>Appointment Records</h2>
@@ -214,61 +258,34 @@
                 <table class="lead-table">
 
                     <thead>
+
                         <tr>
+
                             <th>Appointment ID</th>
+
                             <th>Client Name</th>
+
                             <th>Property</th>
+
                             <th>Date</th>
-                            <th>Time</th>
+
                             <th>Meeting Type</th>
+
+                            <th>Status</th>
+
                         </tr>
+
                     </thead>
 
-                    <tbody>
+
+                    <tbody id="appointmentsTableBody">
 
                         <tr>
-                            <td>A001</td>
-                            <td>Maria Santos</td>
-                            <td>Townhouse</td>
-                            <td>Aug 28, 2026</td>
-                            <td>10:00 AM</td>
-                            <td>Property Viewing</td>
-                        </tr>
 
-                        <tr>
-                            <td>A002</td>
-                            <td>Pedro Reyes</td>
-                            <td>House and Lot</td>
-                            <td>Aug 29, 2026</td>
-                            <td>2:00 PM</td>
-                            <td>Office Meeting</td>
-                        </tr>
+                            <td colspan="6" class="loading">
+                                Loading appointments...
+                            </td>
 
-                        <tr>
-                            <td>A003</td>
-                            <td>Juan Dela Cruz</td>
-                            <td>Condominium</td>
-                            <td>Aug 30, 2026</td>
-                            <td>9:00 AM</td>
-                            <td>Online Consultation</td>
-                        </tr>
-
-                        <tr>
-                            <td>A004</td>
-                            <td>Angela Cruz</td>
-                            <td>Condominium</td>
-                            <td>Aug 31, 2026</td>
-                            <td>3:00 PM</td>
-                            <td>Property Viewing</td>
-                        </tr>
-
-                        <tr>
-                            <td>A005</td>
-                            <td>Mark Garcia</td>
-                            <td>Townhouse</td>
-                            <td>Sep 1, 2026</td>
-                            <td>11:00 AM</td>
-                            <td>Office Meeting</td>
                         </tr>
 
                     </tbody>
@@ -280,6 +297,627 @@
         </section>
 
     </main>
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================= -->
+
+    <script>
+
+        // ==========================================
+        // LOAD DASHBOARD STATISTICS
+        // ==========================================
+
+        async function loadDashboardStats() {
+
+            try {
+
+                const response =
+                    await fetch('/api/dashboard/stats');
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        'Failed to load dashboard statistics.'
+                    );
+
+                }
+
+                const data =
+                    await response.json();
+
+
+                document.getElementById(
+                    'totalLeads'
+                ).textContent =
+                    data.totalLeads || 0;
+
+
+                document.getElementById(
+                    'followupsToday'
+                ).textContent =
+                    data.followupsToday || 0;
+
+
+                document.getElementById(
+                    'appointmentsToday'
+                ).textContent =
+                    data.appointmentsToday || 0;
+
+
+                document.getElementById(
+                    'closedSales'
+                ).textContent =
+                    data.closedSales || 0;
+
+
+            } catch (error) {
+
+                console.error(
+                    'Dashboard statistics error:',
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // LOAD LEADS
+        // ==========================================
+
+        async function loadLeads() {
+
+            const tableBody =
+                document.getElementById(
+                    'leadsTableBody'
+                );
+
+
+            try {
+
+                const response =
+                    await fetch('/api/leads');
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        'Failed to load leads.'
+                    );
+
+                }
+
+
+                const leads =
+                    await response.json();
+
+
+                tableBody.innerHTML = '';
+
+
+                if (leads.length === 0) {
+
+                    tableBody.innerHTML = `
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="loading">
+
+                                No leads found.
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                    return;
+
+                }
+
+
+                leads.slice(0, 5).forEach(
+                    (lead) => {
+
+                        const row =
+                            document.createElement('tr');
+
+
+                        let statusClass =
+                            getStatusClass(
+                                lead.status
+                            );
+
+
+                        row.innerHTML = `
+
+                            <td>
+                                L${String(
+                                    lead.id
+                                ).padStart(3, '0')}
+                            </td>
+
+                            <td>
+                                ${lead.full_name || '-'}
+                            </td>
+
+                            <td>
+                                ${lead.email || '-'}
+                            </td>
+
+                            <td>
+                                ${lead.phone || '-'}
+                            </td>
+
+                            <td>
+                                ${lead.property_type || '-'}
+                            </td>
+
+                            <td>
+
+                                <span class="status ${statusClass}">
+                                    ${lead.status || 'Pending'}
+                                </span>
+
+                            </td>
+
+                        `;
+
+
+                        tableBody.appendChild(row);
+
+                    }
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    'Leads error:',
+                    error
+                );
+
+
+                tableBody.innerHTML = `
+
+                    <tr>
+
+                        <td colspan="6"
+                            class="error-message">
+
+                            Failed to load leads.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // LOAD FOLLOW-UPS
+        // ==========================================
+
+        async function loadFollowups() {
+
+            const tableBody =
+                document.getElementById(
+                    'followupsTableBody'
+                );
+
+
+            try {
+
+                const response =
+                    await fetch('/api/followups');
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        'Failed to load follow-ups.'
+                    );
+
+                }
+
+
+                const followups =
+                    await response.json();
+
+
+                tableBody.innerHTML = '';
+
+
+                if (followups.length === 0) {
+
+                    tableBody.innerHTML = `
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="loading">
+
+                                No follow-up records found.
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                    return;
+
+                }
+
+
+                followups
+                    .slice(0, 5)
+                    .forEach(
+                        (followup) => {
+
+                            const row =
+                                document.createElement('tr');
+
+
+                            const statusClass =
+                                getStatusClass(
+                                    followup.status
+                                );
+
+
+                            row.innerHTML = `
+
+                                <td>
+                                    F${String(
+                                        followup.id
+                                    ).padStart(3, '0')}
+                                </td>
+
+                                <td>
+                                    ${followup.full_name || 'No Lead'}
+                                </td>
+
+                                <td>
+                                    ${followup.property_type || '-'}
+                                </td>
+
+                                <td>
+                                    ${formatDate(
+                                        followup.followup_date
+                                    )}
+                                </td>
+
+                                <td>
+
+                                    <span class="status ${statusClass}">
+                                        ${followup.status || 'Pending'}
+                                    </span>
+
+                                </td>
+
+                                <td>
+                                    ${followup.notes || '-'}
+                                </td>
+
+                            `;
+
+
+                            tableBody.appendChild(row);
+
+                        }
+                    );
+
+
+            } catch (error) {
+
+                console.error(
+                    'Follow-ups error:',
+                    error
+                );
+
+
+                tableBody.innerHTML = `
+
+                    <tr>
+
+                        <td colspan="6"
+                            class="error-message">
+
+                            Failed to load follow-ups.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // LOAD APPOINTMENTS
+        // ==========================================
+
+        async function loadAppointments() {
+
+            const tableBody =
+                document.getElementById(
+                    'appointmentsTableBody'
+                );
+
+
+            try {
+
+                const response =
+                    await fetch('/api/appointments');
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        'Failed to load appointments.'
+                    );
+
+                }
+
+
+                const appointments =
+                    await response.json();
+
+
+                tableBody.innerHTML = '';
+
+
+                if (appointments.length === 0) {
+
+                    tableBody.innerHTML = `
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="loading">
+
+                                No appointment records found.
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                    return;
+
+                }
+
+
+                appointments
+                    .slice(0, 5)
+                    .forEach(
+                        (appointment) => {
+
+                            const row =
+                                document.createElement('tr');
+
+
+                            const statusClass =
+                                getStatusClass(
+                                    appointment.status
+                                );
+
+
+                            const appointmentDate =
+                                new Date(
+                                    appointment.appointment_date
+                                );
+
+
+                            const date =
+                                appointmentDate.toLocaleDateString(
+                                    'en-US',
+                                    {
+                                        year: 'numeric',
+                                        month: 'short',
+                                        day: 'numeric'
+                                    }
+                                );
+
+
+                            row.innerHTML = `
+
+                                <td>
+                                    A${String(
+                                        appointment.id
+                                    ).padStart(3, '0')}
+                                </td>
+
+                                <td>
+                                    ${appointment.full_name || 'No Lead'}
+                                </td>
+
+                                <td>
+                                    ${appointment.property_type || '-'}
+                                </td>
+
+                                <td>
+                                    ${date}
+                                </td>
+
+                                <td>
+                                    ${appointment.meeting_type || '-'}
+                                </td>
+
+                                <td>
+
+                                    <span class="status ${statusClass}">
+                                        ${appointment.status || 'Scheduled'}
+                                    </span>
+
+                                </td>
+
+                            `;
+
+
+                            tableBody.appendChild(row);
+
+                        }
+                    );
+
+
+            } catch (error) {
+
+                console.error(
+                    'Appointments error:',
+                    error
+                );
+
+
+                tableBody.innerHTML = `
+
+                    <tr>
+
+                        <td colspan="6"
+                            class="error-message">
+
+                            Failed to load appointments.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // STATUS CLASS
+        // ==========================================
+
+        function getStatusClass(status) {
+
+            if (!status) {
+
+                return 'pending';
+
+            }
+
+
+            const value =
+                status.toLowerCase();
+
+
+            if (value.includes('closed')) {
+
+                return 'closed';
+
+            }
+
+
+            if (value.includes('qualified')) {
+
+                return 'qualified';
+
+            }
+
+
+            if (
+                value.includes('contacted') ||
+                value.includes('follow')
+            ) {
+
+                return 'contacted';
+
+            }
+
+
+            if (
+                value.includes('scheduled')
+            ) {
+
+                return 'scheduled';
+
+            }
+
+
+            return 'pending';
+
+        }
+
+
+
+        // ==========================================
+        // FORMAT DATE
+        // ==========================================
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+
+                return '-';
+
+            }
+
+
+            const date =
+                new Date(dateValue);
+
+
+            return date.toLocaleDateString(
+                'en-US',
+                {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                }
+            );
+
+        }
+
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        function logout() {
+
+            localStorage.removeItem(
+                'user'
+            );
+
+        }
+
+
+
+        // ==========================================
+        // LOAD EVERYTHING
+        // ==========================================
+
+        loadDashboardStats();
+
+        loadLeads();
+
+        loadFollowups();
+
+        loadAppointments();
+
+    </script>
 
 </body>
 

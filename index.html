@@ -8,102 +8,420 @@
     <title>Automated Real Estate</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==============================
+           NAVBAR
+        ============================== */
+
+        .navbar {
+            width: 100%;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            box-sizing: border-box;
+            background-color: white;
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* LOGO */
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0a2a52;
+            white-space: nowrap;
+        }
+
+        /* NAVIGATION LINKS */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #0a2a52;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #1da1f2;
+        }
+
+        /* ==============================
+           AUTH BUTTONS
+        ============================== */
+
+        .auth-buttons {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin-left: 25px !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .auth-buttons a {
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            text-decoration: none !important;
+            cursor: pointer !important;
+            padding: 10px 20px !important;
+            border-radius: 6px !important;
+            font-size: 14px !important;
+            font-weight: bold !important;
+            transition: 0.3s !important;
+        }
+
+        /* SIGN UP */
+
+        .signup-btn {
+            background-color: #1da1f2 !important;
+            color: white !important;
+            border: 2px solid #1da1f2 !important;
+        }
+
+        .signup-btn:hover {
+            background-color: #0a8bd9 !important;
+            border-color: #0a8bd9 !important;
+        }
+
+        /* SIGN IN */
+
+        .signin-btn {
+            background-color: #0a2a52 !important;
+            color: white !important;
+            border: 2px solid #0a2a52 !important;
+        }
+
+        .signin-btn:hover {
+            background-color: #123d70 !important;
+            border-color: #123d70 !important;
+        }
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            box-sizing: border-box;
+
+            background:
+                linear-gradient(
+                    rgba(10, 42, 82, 0.75),
+                    rgba(10, 42, 82, 0.75)
+                ),
+                url("https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background-color: #1da1f2;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .hero-btn:hover {
+            background-color: #0a8bd9;
+        }
+
+        /* ==============================
+           GENERAL SECTIONS
+        ============================== */
+
+        section {
+            padding: 80px 10%;
+            box-sizing: border-box;
+        }
+
+        section h2 {
+            color: #0a2a52;
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        section p {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* ==============================
+           ABOUT
+        ============================== */
+
+        .about-section {
+            background-color: #f7f9fc;
+        }
+
+        .about-content {
+            max-width: 900px;
+        }
+
+        /* ==============================
+           COMPANY
+        ============================== */
+
+        .company-section {
+            background-color: white;
+        }
+
+        .company-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .company-card {
+            padding: 30px;
+            background-color: #f7f9fc;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .company-card h3 {
+            color: #0a2a52;
+            margin-bottom: 15px;
+        }
+
+        /* ==============================
+           CONTACTS
+        ============================== */
+
+        .contacts-section {
+            background-color: #f7f9fc;
+        }
+
+        .contact-box {
+            margin-top: 25px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-box p {
+            margin: 10px 0;
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            background-color: #0a2a52;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            color: white;
+            margin: 5px;
+        }
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media (max-width: 900px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .logo {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links {
+                margin-left: 0;
+                justify-content: center;
+                width: 100%;
+                gap: 15px;
+            }
+
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+                margin-left: 0 !important;
+            }
+
+            .company-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
 </head>
+
 
 <body>
 
-    <!-- ============================= -->
-    <!-- NAVIGATION -->
-    <!-- ============================= -->
+    <!-- ==========================================
+         NAVIGATION BAR
+    =========================================== -->
 
-    <header class="navbar">
+    <nav class="navbar">
 
-        <div class="logo-section">
+        <!-- LOGO -->
 
-            <div class="logo-circle">
-                LOGO
-            </div>
-
-            <div class="logo-name">
-                LOGO NAME
-            </div>
-
+        <div class="logo">
+            AUTOMATED REAL ESTATE
         </div>
 
-        <nav class="nav-links">
 
-            <a href="#about">ABOUT</a>
+        <!-- NAVIGATION LINKS -->
 
-            <a href="#company">COMPANY</a>
+        <div class="nav-links">
 
-            <a href="#contacts">CONTACTS</a>
+            <a href="#about">
+                ABOUT
+            </a>
 
-        </nav>
+            <a href="#company">
+                COMPANY
+            </a>
 
-        <a href="signin.html" class="signin-btn">
-            SIGN IN
-        </a>
-
-    </header>
-
-
-    <!-- ============================= -->
-    <!-- HERO SECTION -->
-    <!-- ============================= -->
-
-    <section class="hero">
-
-        <div class="hero-text">
-
-            <h1>
-                AUTOMATED<br>
-                REAL ESTATE
-            </h1>
-
-            <h3>
-                Lead Qualification and Follow-up
-            </h3>
-
-            <p>
-                Welcome to Automated Real Estate System — built specifically
-                for real estate salespersons operating in the Philippines.
-                This system bridges the gap between social media lead
-                generation and sales conversion.
-            </p>
-
-            <a href="#about" class="details-btn">
-                More Details
+            <a href="#contacts">
+                CONTACTS
             </a>
 
         </div>
 
 
-        <div class="hero-image">
+        <!-- AUTHENTICATION BUTTONS -->
 
-            <img
-                src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80"
-                alt="Modern Real Estate House"
+        <div class="auth-buttons">
+
+            <a
+                href="signup.html"
+                class="signup-btn"
             >
+                SIGN UP
+            </a>
+
+
+            <a
+                href="signin.html"
+                class="signin-btn"
+            >
+                SIGN IN
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                AUTOMATED REAL ESTATE
+            </h1>
+
+            <p>
+                Lead Qualification and Follow-up
+            </p>
+
+            <p>
+                A smart platform built specifically for
+                real estate salespersons operating in the Philippines.
+            </p>
+
+            <br>
+
+            <a
+                href="signup.html"
+                class="hero-btn"
+            >
+                GET STARTED
+            </a>
 
         </div>
 
     </section>
 
 
-    <!-- ============================= -->
-    <!-- ABOUT -->
-    <!-- ============================= -->
+    <!-- ==========================================
+         ABOUT SECTION
+    =========================================== -->
 
-    <section id="about" class="section">
+    <section
+        id="about"
+        class="about-section"
+    >
 
-        <div class="section-content">
+        <div class="about-content">
 
-            <h2>About</h2>
+            <h2>
+                About
+            </h2>
 
             <p>
-                This prototype demonstrates a modern Automated Real Estate
-                platform designed to help agents manage leads, follow-ups,
-                appointments, and customer inquiries.
+                Automated Real Estate is a web-based platform
+                designed to help real estate salespersons manage
+                their leads, inquiries, follow-ups, and appointments
+                in one organized system.
+            </p>
+
+            <p>
+                The system helps bridge the gap between
+                social media lead generation and successful
+                sales conversion.
             </p>
 
         </div>
@@ -111,94 +429,73 @@
     </section>
 
 
-    <!-- ============================= -->
-    <!-- COMPANY -->
-    <!-- ============================= -->
+    <!-- ==========================================
+         COMPANY SECTION
+    =========================================== -->
 
-    <section id="company" class="section section-dark">
+    <section
+        id="company"
+        class="company-section"
+    >
 
-        <h2>Company</h2>
+        <h2>
+            Company
+        </h2>
 
-        <div class="cards">
+        <p>
+            Our platform focuses on making real estate
+            lead management simpler and more organized.
+        </p>
 
-            <div class="card">
 
-                <h3>Mission</h3>
+        <div class="company-cards">
+
+            <!-- MISSION -->
+
+            <div class="company-card">
+
+                <h3>
+                    Mission
+                </h3>
 
                 <p>
-                    Provide digital solutions that simplify real estate
-                    sales and customer engagement.
+                    To provide real estate salespersons with
+                    an easy-to-use system for managing leads,
+                    follow-ups, inquiries, and appointments.
                 </p>
 
             </div>
 
 
-            <div class="card">
+            <!-- VISION -->
 
-                <h3>Vision</h3>
+            <div class="company-card">
+
+                <h3>
+                    Vision
+                </h3>
 
                 <p>
-                    Become a trusted technology partner for real estate
-                    professionals across the Philippines.
+                    To improve the way real estate professionals
+                    manage potential clients and convert leads
+                    into successful property sales.
                 </p>
 
             </div>
 
 
-            <div class="card">
+            <!-- SERVICES -->
 
-                <h3>Services</h3>
+            <div class="company-card">
 
-                <p>
-                    Lead tracking, automated follow-ups, appointment
-                    scheduling, and sales reporting.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ============================= -->
-    <!-- CONTACTS -->
-    <!-- ============================= -->
-
-    <section id="contacts" class="section">
-
-        <h2>Contacts</h2>
-
-        <div class="contact-grid">
-
-            <div class="contact-box">
-
-                <h4>Email</h4>
+                <h3>
+                    Services
+                </h3>
 
                 <p>
-                    crm001@example.com
-                </p>
-
-            </div>
-
-
-            <div class="contact-box">
-
-                <h4>Phone</h4>
-
-                <p>
-                    +63 912 345 6789
-                </p>
-
-            </div>
-
-
-            <div class="contact-box">
-
-                <h4>Office</h4>
-
-                <p>
-                    General Santos City, Philippines
+                    Lead management, follow-up tracking,
+                    appointment management, and organized
+                    real estate client information.
                 </p>
 
             </div>
@@ -208,22 +505,67 @@
     </section>
 
 
-    <!-- ============================= -->
-    <!-- FOOTER -->
-    <!-- ============================= -->
+    <!-- ==========================================
+         CONTACTS SECTION
+    =========================================== -->
 
-    <footer class="footer">
+    <section
+        id="contacts"
+        class="contacts-section"
+    >
+
+        <h2>
+            Contacts
+        </h2>
+
+        <div class="contact-box">
+
+            <p>
+                <strong>
+                    Office:
+                </strong>
+                General Santos City, Philippines
+            </p>
+
+            <p>
+                <strong>
+                    Email:
+                </strong>
+                crm001@example.com
+            </p>
+
+            <p>
+                <strong>
+                    System:
+                </strong>
+                Automated Real Estate
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer>
 
         <p>
             © 2026 CRM001. All rights reserved.
         </p>
 
         <p>
-            Developed by: Partusa, Pajate, and Gener
+            Developed by: Partusa, Pajate, and Gener.
         </p>
 
     </footer>
 
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
 
     <script src="script.js"></script>
 

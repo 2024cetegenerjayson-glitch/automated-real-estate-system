@@ -50,11 +50,13 @@ body {
 .navbar {
 
     position: relative;
+
     z-index: 10;
 
     display: flex;
 
     justify-content: space-between;
+
     align-items: center;
 
     margin: 18px 35px;
@@ -76,6 +78,10 @@ body {
 }
 
 
+/* ================================= */
+/* LOGO */
+/* ================================= */
+
 .logo-section {
 
     display: flex;
@@ -89,6 +95,7 @@ body {
 .logo-circle {
 
     width: 50px;
+
     height: 50px;
 
     background:
@@ -105,6 +112,7 @@ body {
     display: flex;
 
     align-items: center;
+
     justify-content: center;
 
     font-size: 11px;
@@ -129,6 +137,10 @@ body {
     color: #003b78;
 }
 
+
+/* ================================= */
+/* NAVIGATION LINKS */
+/* ================================= */
 
 .nav-links {
 
@@ -158,7 +170,68 @@ body {
 }
 
 
+/* ================================= */
+/* SIGN UP + SIGN IN */
+/* ================================= */
+
+.auth-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* SIGN UP BUTTON */
+
+.signup-btn {
+
+    display: inline-block;
+
+    background: white;
+
+    padding: 12px 24px;
+
+    border:
+        2px solid #1677ff;
+
+    border-radius: 25px;
+
+    text-decoration: none;
+
+    color: #1677ff;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    box-shadow:
+        0 7px 18px rgba(0,65,150,0.15);
+
+    transition: 0.3s;
+}
+
+
+.signup-btn:hover {
+
+    background: #1677ff;
+
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 22px rgba(0,65,150,0.30);
+}
+
+
+/* SIGN IN BUTTON */
+
 .signin-btn {
+
+    display: inline-block;
 
     background:
         linear-gradient(
@@ -176,6 +249,8 @@ body {
     color: white;
 
     font-weight: bold;
+
+    font-size: 14px;
 
     box-shadow:
         0 7px 18px rgba(0,65,150,0.25);
@@ -224,6 +299,7 @@ body {
     position: absolute;
 
     width: 500px;
+
     height: 500px;
 
     background:
@@ -232,6 +308,7 @@ body {
     border-radius: 50%;
 
     top: -250px;
+
     left: -200px;
 
     filter: blur(20px);
@@ -287,6 +364,10 @@ body {
     font-size: 16px;
 }
 
+
+/* ================================= */
+/* MORE DETAILS BUTTON */
+/* ================================= */
 
 .details-btn {
 
@@ -630,6 +711,7 @@ body {
 .login-logo .logo-circle {
 
     width: 65px;
+
     height: 65px;
 
     font-size: 12px;
@@ -657,6 +739,10 @@ body {
     line-height: 1.5;
 }
 
+
+/* ================================= */
+/* INPUT GROUP */
+/* ================================= */
 
 .input-group {
 
@@ -714,6 +800,10 @@ body {
 }
 
 
+/* ================================= */
+/* LOGIN BUTTON */
+/* ================================= */
+
 .login-btn {
 
     width: 100%;
@@ -756,6 +846,52 @@ body {
         0 12px 25px rgba(0,80,180,0.35);
 }
 
+
+/* ================================= */
+/* SIGN UP LINK ON LOGIN PAGE */
+/* ================================= */
+
+.account-text {
+
+    margin-top: 20px;
+
+    margin-bottom: 8px;
+
+    color: #60748b;
+
+    font-size: 14px;
+}
+
+
+.signup-link {
+
+    display: inline-block;
+
+    color: #1677ff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-bottom: 5px;
+
+    transition: 0.3s;
+}
+
+
+.signup-link:hover {
+
+    color: #001b44;
+
+    text-decoration: underline;
+}
+
+
+/* ================================= */
+/* BACK HOME */
+/* ================================= */
 
 .back-home {
 
@@ -870,7 +1006,7 @@ body {
 
     flex-wrap: wrap;
 
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 
@@ -970,11 +1106,29 @@ body {
 }
 
 
+.table-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+.table-spacing {
+
+    margin-top: 30px;
+}
+
+
 .lead-table {
 
     width: 100%;
 
     border-collapse: collapse;
+
+    margin-top: 10px;
+
+    background: white;
 
     min-width: 600px;
 }
@@ -986,9 +1140,11 @@ body {
     padding: 15px;
 
     border-bottom:
-        1px solid #e1e7ee;
+        1px solid #ddd;
 
     text-align: left;
+
+    white-space: nowrap;
 }
 
 
@@ -1002,6 +1158,8 @@ body {
         );
 
     color: white;
+
+    font-size: 14px;
 }
 
 
@@ -1013,7 +1171,7 @@ body {
 
 .lead-table tbody tr:hover {
 
-    background: #f1f7ff;
+    background: #f0f7ff;
 }
 
 
@@ -1125,25 +1283,29 @@ body {
 }
 
 
-.pending {
+.pending,
+.status.pending {
 
     background: #f39c12;
 }
 
 
-.contacted {
+.contacted,
+.status.contacted {
 
     background: #3498db;
 }
 
 
-.qualified {
+.qualified,
+.status.qualified {
 
     background: #27ae60;
 }
 
 
-.closed {
+.closed,
+.status.closed {
 
     background: #2c3e50;
 }
@@ -1161,11 +1323,10 @@ body {
 
 
 /* ================================= */
-/* RESPONSIVE */
+/* RESPONSIVE - TABLET */
 /* ================================= */
 
 @media (max-width: 900px) {
-
 
     .navbar {
 
@@ -1174,6 +1335,8 @@ body {
         flex-direction: column;
 
         gap: 20px;
+
+        padding: 18px;
     }
 
 
@@ -1184,6 +1347,14 @@ body {
         flex-wrap: wrap;
 
         justify-content: center;
+    }
+
+
+    .auth-buttons {
+
+        justify-content: center;
+
+        width: 100%;
     }
 
 
@@ -1228,12 +1399,42 @@ body {
         gap: 15px;
     }
 
+}
+
+
+/* ================================= */
+/* RESPONSIVE - MOBILE */
+/* ================================= */
+
+@media (max-width: 700px) {
+
+    .dashboard {
+
+        padding: 20px;
+    }
+
+
+    .dashboard-header {
+
+        padding: 20px;
+    }
+
+
+    .dashboard-header h1 {
+
+        font-size: 20px;
+    }
+
+
+    .lead-section {
+
+        padding: 18px;
+    }
 
 }
 
 
 @media (max-width: 500px) {
-
 
     .login-container {
 
@@ -1260,107 +1461,117 @@ body {
         text-align: center;
     }
 
+
+    .auth-buttons {
+
+        width: 100%;
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+
+    .signup-btn,
+    .signin-btn {
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    .logo-section {
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+
+    .nav-links {
+
+        gap: 15px;
+
+        font-size: 12px;
+    }
+
 }
-/* ===== TASK 4 TABLES ===== */
+/* ============================= */
+/* SIGN UP + SIGN IN BUTTONS */
+/* ============================= */
 
-.dashboard-actions {
-    margin-bottom: 25px;
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
+.auth-buttons {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 }
 
-/* Table spacing */
 
-.table-spacing {
-    margin-top: 30px;
-}
+/* SIGN UP BUTTON */
 
-/* Table wrapper */
+.signup-btn {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-}
-
-/* Table */
-
-.lead-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
     background: white;
-}
+    color: #1677ff;
 
-/* Table headings and cells */
+    padding: 12px 24px;
 
-.lead-table th,
-.lead-table td {
-    padding: 15px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-    white-space: nowrap;
-}
+    border: 2px solid #1677ff;
+    border-radius: 25px;
 
-/* Table heading */
+    text-decoration: none;
 
-.lead-table th {
-    background: #001b44;
-    color: white;
     font-size: 14px;
-}
-
-/* Table rows */
-
-.lead-table tbody tr:hover {
-    background: #f0f7ff;
-}
-
-/* Status */
-
-.status {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
     font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.signup-btn:hover {
+    background: #1677ff;
     color: white;
+    transform: translateY(-2px);
 }
 
-.status.pending {
-    background: #f39c12;
+
+/* SIGN IN BUTTON */
+
+.signin-btn {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    background: linear-gradient(
+        135deg,
+        #1677ff,
+        #0046a8
+    );
+
+    color: white;
+
+    padding: 12px 24px;
+
+    border-radius: 25px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
 }
 
-.status.contacted {
-    background: #3498db;
-}
 
-.status.qualified {
-    background: #27ae60;
-}
-
-.status.closed {
-    background: #2c3e50;
-}
-
-/* Mobile table */
-
-@media (max-width: 700px) {
-
-    .dashboard {
-        padding: 20px;
-    }
-
-    .dashboard-header {
-        padding: 20px;
-    }
-
-    .dashboard-header h1 {
-        font-size: 20px;
-    }
-
-    .lead-section {
-        padding: 18px;
-    }
-
+.signin-btn:hover {
+    transform: translateY(-2px);
 }

@@ -1,291 +1,539 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Follow-up Reminders | Automated Real Estate
-    </title>
+    <title>Follow-ups | Automated Real Estate</title>
 
     <link rel="stylesheet" href="style.css">
 
-</head>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fc;
+            color: #222;
+        }
 
+        .page-header {
+            background: #062d63;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #062d63;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .form-card,
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .form-card h2,
+        .table-card h2 {
+            color: #062d63;
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #062d63;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ccd6e0;
+            border-radius: 7px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .save-btn {
+            background: #1268d8;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .save-btn:hover {
+            background: #0a52ae;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #062d63;
+            color: white;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f9ff;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .page-header {
+                padding: 15px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
 
 <body>
 
+<header class="page-header">
+    <h1>Follow-up Management</h1>
 
-    <header class="dashboard-header">
+    <a href="dashboard.html" class="back-btn">
+        ← Dashboard
+    </a>
+</header>
 
-        <div>
+<div class="container">
 
-            <h1>
-                Follow-up Reminders
-            </h1>
+    <!-- ADD FOLLOW-UP -->
+    <div class="form-card">
 
-            <p>
-                Automated Real Estate System
-            </p>
+        <h2>Add New Follow-up</h2>
 
-        </div>
+        <form id="followupForm">
 
+            <div class="form-grid">
 
-        <a
-            href="dashboard.html"
-            class="logout-btn"
-        >
-            Back
-        </a>
+                <div class="form-group">
+                    <label for="lead_id">Lead</label>
 
-    </header>
+                    <select id="lead_id">
+                        <option value="">Select Lead</option>
+                    </select>
+                </div>
 
+                <div class="form-group">
+                    <label for="followup_date">
+                        Follow-up Date
+                    </label>
 
+                    <input
+                        type="date"
+                        id="followup_date"
+                        required
+                    >
+                </div>
 
-    <main class="dashboard">
+                <div class="form-group">
 
+                    <label for="status">
+                        Status
+                    </label>
 
-        <!-- CREATE FOLLOW-UP -->
+                    <select id="status">
 
-        <div class="lead-section">
+                        <option value="Pending">
+                            Pending
+                        </option>
 
-            <h2>
-                Create Follow-up Reminder
-            </h2>
+                        <option value="Contacted">
+                            Contacted
+                        </option>
 
+                        <option value="Qualified">
+                            Qualified
+                        </option>
 
-            <form class="lead-form">
+                        <option value="Closed Deal">
+                            Closed Deal
+                        </option>
 
+                    </select>
 
-                <input
-                    type="text"
-                    placeholder="Client Name"
-                    required
-                >
+                </div>
 
+                <div class="form-group full-width">
 
-                <input
-                    type="text"
-                    placeholder="Property Interested In"
-                    required
-                >
+                    <label for="notes">
+                        Notes
+                    </label>
 
+                    <textarea
+                        id="notes"
+                        placeholder="Enter follow-up notes..."
+                    ></textarea>
 
-                <input
-                    type="date"
-                    required
-                >
-
-
-                <select required>
-
-                    <option value="">
-                        Select Status
-                    </option>
-
-                    <option>
-                        Pending
-                    </option>
-
-                    <option>
-                        Contacted
-                    </option>
-
-                    <option>
-                        Qualified
-                    </option>
-
-                    <option>
-                        Closed Deal
-                    </option>
-
-                </select>
-
-
-                <button type="submit">
-                    Save Reminder
-                </button>
-
-
-            </form>
-
-        </div>
-
-
-
-        <!-- FOLLOW-UP LIST -->
-
-        <div class="lead-section followup-list">
-
-            <h2>
-                Follow-up List
-            </h2>
-
-
-            <div class="table-wrapper">
-
-                <table class="lead-table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                Client
-                            </th>
-
-                            <th>
-                                Property
-                            </th>
-
-                            <th>
-                                Follow-up Date
-                            </th>
-
-                            <th>
-                                Status
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-
-                        <tr>
-
-                            <td>
-                                Juan Dela Cruz
-                            </td>
-
-                            <td>
-                                2BR Condo
-                            </td>
-
-                            <td>
-                                Aug 18, 2026
-                            </td>
-
-                            <td>
-                                <span class="status pending">
-                                    Pending
-                                </span>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Maria Santos
-                            </td>
-
-                            <td>
-                                Townhouse
-                            </td>
-
-                            <td>
-                                Aug 19, 2026
-                            </td>
-
-                            <td>
-                                <span class="status contacted">
-                                    Contacted
-                                </span>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Pedro Reyes
-                            </td>
-
-                            <td>
-                                House and Lot
-                            </td>
-
-                            <td>
-                                Aug 20, 2026
-                            </td>
-
-                            <td>
-                                <span class="status qualified">
-                                    Qualified
-                                </span>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Ana Garcia
-                            </td>
-
-                            <td>
-                                Condominium
-                            </td>
-
-                            <td>
-                                Aug 21, 2026
-                            </td>
-
-                            <td>
-                                <span class="status pending">
-                                    Pending
-                                </span>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                Mark Lopez
-                            </td>
-
-                            <td>
-                                Townhouse
-                            </td>
-
-                            <td>
-                                Aug 22, 2026
-                            </td>
-
-                            <td>
-                                <span class="status closed">
-                                    Closed
-                                </span>
-                            </td>
-
-                        </tr>
-
-
-                    </tbody>
-
-                </table>
+                </div>
 
             </div>
 
-        </div>
+            <button
+                type="submit"
+                class="save-btn"
+            >
+                SAVE FOLLOW-UP
+            </button>
+
+        </form>
+
+    </div>
 
 
-    </main>
+    <!-- FOLLOW-UP RECORDS -->
+    <div class="table-card">
+
+        <h2>Follow-up Records</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Lead</th>
+                    <th>Property</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="followupTableBody">
+
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        Loading follow-ups...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // ================================
+    // LOAD LEADS
+    // ================================
+
+    async function loadLeads() {
+
+        try {
+
+            const response = await fetch('/api/leads');
+
+            const leads = await response.json();
+
+            const leadSelect =
+                document.getElementById('lead_id');
+
+            leadSelect.innerHTML =
+                '<option value="">Select Lead</option>';
+
+            leads.forEach(lead => {
+
+                const option =
+                    document.createElement('option');
+
+                option.value = lead.id;
+
+                option.textContent =
+                    `${lead.full_name} - ${lead.property_type}`;
+
+                leadSelect.appendChild(option);
+
+            });
+
+        } catch (error) {
+
+            console.log('Error loading leads:', error);
+
+        }
+
+    }
+
+
+    // ================================
+    // LOAD FOLLOW-UPS
+    // ================================
+
+    async function loadFollowups() {
+
+        try {
+
+            const response =
+                await fetch('/api/followups');
+
+            const followups =
+                await response.json();
+
+            const tableBody =
+                document.getElementById(
+                    'followupTableBody'
+                );
+
+            tableBody.innerHTML = '';
+
+            if (followups.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5"
+                            class="empty-message">
+                            No follow-up records yet.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            followups.forEach(followup => {
+
+                const row =
+                    document.createElement('tr');
+
+                row.innerHTML = `
+
+                    <td>
+                        ${followup.full_name || 'No Lead'}
+                    </td>
+
+                    <td>
+                        ${followup.property_type || '-'}
+                    </td>
+
+                    <td>
+                        ${followup.followup_date}
+                    </td>
+
+                    <td>
+                        ${followup.status}
+                    </td>
+
+                    <td>
+                        ${followup.notes || '-'}
+                    </td>
+
+                `;
+
+                tableBody.appendChild(row);
+
+            });
+
+        } catch (error) {
+
+            console.log(
+                'Error loading follow-ups:',
+                error
+            );
+
+        }
+
+    }
+
+
+    // ================================
+    // SAVE FOLLOW-UP
+    // ================================
+
+    document
+        .getElementById('followupForm')
+        .addEventListener(
+            'submit',
+            async function(event) {
+
+                event.preventDefault();
+
+                const lead_id =
+                    document.getElementById(
+                        'lead_id'
+                    ).value;
+
+                const followup_date =
+                    document.getElementById(
+                        'followup_date'
+                    ).value;
+
+                const status =
+                    document.getElementById(
+                        'status'
+                    ).value;
+
+                const notes =
+                    document.getElementById(
+                        'notes'
+                    ).value.trim();
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            '/api/followups',
+                            {
+                                method: 'POST',
+
+                                headers: {
+                                    'Content-Type':
+                                        'application/json'
+                                },
+
+                                body: JSON.stringify({
+
+                                    lead_id:
+                                        lead_id
+                                        ? Number(lead_id)
+                                        : null,
+
+                                    followup_date,
+
+                                    status,
+
+                                    notes
+
+                                })
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (!response.ok) {
+
+                        alert(
+                            data.message ||
+                            'Failed to save follow-up.'
+                        );
+
+                        return;
+
+                    }
+
+
+                    alert(
+                        'Follow-up saved successfully!'
+                    );
+
+
+                    document
+                        .getElementById(
+                            'followupForm'
+                        )
+                        .reset();
+
+
+                    loadFollowups();
+
+                } catch (error) {
+
+                    console.log(error);
+
+                    alert(
+                        'Cannot connect to the server.'
+                    );
+
+                }
+
+            }
+        );
+
+
+    // ================================
+    // START
+    // ================================
+
+    loadLeads();
+
+    loadFollowups();
+
+</script>
 
 </body>
-
 </html>
